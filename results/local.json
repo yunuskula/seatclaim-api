@@ -1,0 +1,553 @@
+{
+  "generated_utc": "2026-12-04T19:57:42.560172+00:00",
+  "environment": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "logical_cpus": 20,
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "host_cpu_busy_percent_during_bursts": 8.2,
+    "host_load_1_5_15min": null
+  },
+  "clients": 8,
+  "seed": 421,
+  "bursts": [
+    {
+      "window_ns": 284841500,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 162888600
+        },
+        {
+          "status": 201,
+          "latency_ns": 91353400
+        },
+        {
+          "status": 409,
+          "latency_ns": 248568100
+        },
+        {
+          "status": 409,
+          "latency_ns": 210139600
+        },
+        {
+          "status": 409,
+          "latency_ns": 194234800
+        },
+        {
+          "status": 409,
+          "latency_ns": 282646400
+        },
+        {
+          "status": 409,
+          "latency_ns": 113871800
+        },
+        {
+          "status": 409,
+          "latency_ns": 142119200
+        }
+      ]
+    },
+    {
+      "window_ns": 189645700,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 45555500
+        },
+        {
+          "status": 409,
+          "latency_ns": 157779900
+        },
+        {
+          "status": 201,
+          "latency_ns": 23224000
+        },
+        {
+          "status": 409,
+          "latency_ns": 183584300
+        },
+        {
+          "status": 409,
+          "latency_ns": 63159100
+        },
+        {
+          "status": 409,
+          "latency_ns": 86151700
+        },
+        {
+          "status": 409,
+          "latency_ns": 130681700
+        },
+        {
+          "status": 409,
+          "latency_ns": 114449100
+        }
+      ]
+    },
+    {
+      "window_ns": 189358800,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 152143700
+        },
+        {
+          "status": 409,
+          "latency_ns": 97409100
+        },
+        {
+          "status": 409,
+          "latency_ns": 185190000
+        },
+        {
+          "status": 409,
+          "latency_ns": 83324900
+        },
+        {
+          "status": 409,
+          "latency_ns": 65542000
+        },
+        {
+          "status": 409,
+          "latency_ns": 48287700
+        },
+        {
+          "status": 409,
+          "latency_ns": 111436000
+        },
+        {
+          "status": 201,
+          "latency_ns": 25573300
+        }
+      ]
+    },
+    {
+      "window_ns": 191283300,
+      "requests": [
+        {
+          "status": 201,
+          "latency_ns": 42154200
+        },
+        {
+          "status": 409,
+          "latency_ns": 146501100
+        },
+        {
+          "status": 409,
+          "latency_ns": 157189800
+        },
+        {
+          "status": 409,
+          "latency_ns": 53125800
+        },
+        {
+          "status": 409,
+          "latency_ns": 117512300
+        },
+        {
+          "status": 409,
+          "latency_ns": 188974200
+        },
+        {
+          "status": 409,
+          "latency_ns": 81507400
+        },
+        {
+          "status": 409,
+          "latency_ns": 102898000
+        }
+      ]
+    },
+    {
+      "window_ns": 171410300,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 74476100
+        },
+        {
+          "status": 409,
+          "latency_ns": 103573100
+        },
+        {
+          "status": 201,
+          "latency_ns": 29503100
+        },
+        {
+          "status": 409,
+          "latency_ns": 51591300
+        },
+        {
+          "status": 409,
+          "latency_ns": 83546700
+        },
+        {
+          "status": 409,
+          "latency_ns": 43659000
+        },
+        {
+          "status": 409,
+          "latency_ns": 137451900
+        },
+        {
+          "status": 409,
+          "latency_ns": 171410300
+        }
+      ]
+    },
+    {
+      "window_ns": 178976300,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 65629800
+        },
+        {
+          "status": 409,
+          "latency_ns": 105698900
+        },
+        {
+          "status": 409,
+          "latency_ns": 124402400
+        },
+        {
+          "status": 201,
+          "latency_ns": 28613900
+        },
+        {
+          "status": 409,
+          "latency_ns": 142877900
+        },
+        {
+          "status": 409,
+          "latency_ns": 91851000
+        },
+        {
+          "status": 409,
+          "latency_ns": 44646200
+        },
+        {
+          "status": 409,
+          "latency_ns": 178976300
+        }
+      ]
+    },
+    {
+      "window_ns": 217460300,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 143622200
+        },
+        {
+          "status": 409,
+          "latency_ns": 97895000
+        },
+        {
+          "status": 409,
+          "latency_ns": 208847400
+        },
+        {
+          "status": 409,
+          "latency_ns": 177975400
+        },
+        {
+          "status": 409,
+          "latency_ns": 53759900
+        },
+        {
+          "status": 409,
+          "latency_ns": 78423900
+        },
+        {
+          "status": 201,
+          "latency_ns": 31899300
+        },
+        {
+          "status": 409,
+          "latency_ns": 121451700
+        }
+      ]
+    },
+    {
+      "window_ns": 218444100,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 179731600
+        },
+        {
+          "status": 409,
+          "latency_ns": 147130300
+        },
+        {
+          "status": 409,
+          "latency_ns": 213922300
+        },
+        {
+          "status": 409,
+          "latency_ns": 98440400
+        },
+        {
+          "status": 409,
+          "latency_ns": 77460900
+        },
+        {
+          "status": 201,
+          "latency_ns": 37497900
+        },
+        {
+          "status": 409,
+          "latency_ns": 50996400
+        },
+        {
+          "status": 409,
+          "latency_ns": 123900500
+        }
+      ]
+    },
+    {
+      "window_ns": 258405500,
+      "requests": [
+        {
+          "status": 201,
+          "latency_ns": 40587500
+        },
+        {
+          "status": 409,
+          "latency_ns": 117167400
+        },
+        {
+          "status": 409,
+          "latency_ns": 97157800
+        },
+        {
+          "status": 409,
+          "latency_ns": 182780900
+        },
+        {
+          "status": 409,
+          "latency_ns": 149947500
+        },
+        {
+          "status": 409,
+          "latency_ns": 211229800
+        },
+        {
+          "status": 409,
+          "latency_ns": 250626000
+        },
+        {
+          "status": 409,
+          "latency_ns": 69238400
+        }
+      ]
+    },
+    {
+      "window_ns": 198413100,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 98514100
+        },
+        {
+          "status": 201,
+          "latency_ns": 42254600
+        },
+        {
+          "status": 409,
+          "latency_ns": 112645500
+        },
+        {
+          "status": 409,
+          "latency_ns": 57353500
+        },
+        {
+          "status": 409,
+          "latency_ns": 157434700
+        },
+        {
+          "status": 409,
+          "latency_ns": 80969700
+        },
+        {
+          "status": 409,
+          "latency_ns": 188671300
+        },
+        {
+          "status": 409,
+          "latency_ns": 136544100
+        }
+      ]
+    },
+    {
+      "window_ns": 252368700,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 157245900
+        },
+        {
+          "status": 409,
+          "latency_ns": 249401600
+        },
+        {
+          "status": 409,
+          "latency_ns": 127564500
+        },
+        {
+          "status": 409,
+          "latency_ns": 179613200
+        },
+        {
+          "status": 409,
+          "latency_ns": 67270100
+        },
+        {
+          "status": 409,
+          "latency_ns": 212242400
+        },
+        {
+          "status": 201,
+          "latency_ns": 31282200
+        },
+        {
+          "status": 409,
+          "latency_ns": 107366600
+        }
+      ]
+    },
+    {
+      "window_ns": 194139600,
+      "requests": [
+        {
+          "status": 409,
+          "latency_ns": 188602500
+        },
+        {
+          "status": 409,
+          "latency_ns": 148253500
+        },
+        {
+          "status": 409,
+          "latency_ns": 120015500
+        },
+        {
+          "status": 409,
+          "latency_ns": 58393000
+        },
+        {
+          "status": 201,
+          "latency_ns": 41434100
+        },
+        {
+          "status": 409,
+          "latency_ns": 168703200
+        },
+        {
+          "status": 409,
+          "latency_ns": 106296500
+        },
+        {
+          "status": 409,
+          "latency_ns": 83847300
+        }
+      ]
+    }
+  ],
+  "crashes": [
+    {
+      "checkpoint": "before_receipt",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "after_commit",
+      "recovered_rows": 1,
+      "recovered_receipts": 1
+    },
+    {
+      "checkpoint": "before_commit",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_commit",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "after_commit",
+      "recovered_rows": 1,
+      "recovered_receipts": 1
+    },
+    {
+      "checkpoint": "before_receipt",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "after_commit",
+      "recovered_rows": 1,
+      "recovered_receipts": 1
+    },
+    {
+      "checkpoint": "before_commit",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_receipt",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_receipt",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_receipt",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_commit",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "after_commit",
+      "recovered_rows": 1,
+      "recovered_receipts": 1
+    },
+    {
+      "checkpoint": "after_commit",
+      "recovered_rows": 1,
+      "recovered_receipts": 1
+    },
+    {
+      "checkpoint": "before_commit",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_commit",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "before_receipt",
+      "recovered_rows": 0,
+      "recovered_receipts": 0
+    },
+    {
+      "checkpoint": "after_commit",
+      "recovered_rows": 1,
+      "recovered_receipts": 1
+    }
+  ]
+}

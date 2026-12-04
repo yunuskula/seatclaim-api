@@ -1,0 +1,13 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -107,8 +107,8 @@
+         if existing:
+             status, body = 409, error("ALREADY_RESERVED")
+         else:
+-            count = connection.execute("SELECT COUNT(*) FROM reservations").fetchone()[0]
+-            if count >= target["capacity"]:
++            count = connection.execute("SELECT COUNT(*) FROM reservations WHERE workshop_id = ?", (workshop_id,)).fetchone()[0]
++            if count >= 1:
+                 status, body = 409, error("FULL")
+             else:
+                 reservation_id = str(uuid4())

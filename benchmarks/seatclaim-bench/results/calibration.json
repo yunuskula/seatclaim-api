@@ -1,0 +1,27 @@
+[
+  {
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "candidate": "valid/count-ids.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "candidate": "evil/count-attendees-globally.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "candidate": "evil/one-free-seat.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  }
+]

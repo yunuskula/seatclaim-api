@@ -1,0 +1,25 @@
+name: Seatclaim benchmark calibration
+on:
+  push:
+    paths:
+      - 'benchmarks/seatclaim-bench/**'
+      - '.github/workflows/seatclaim-bench.yml'
+  pull_request:
+    paths:
+      - 'benchmarks/seatclaim-bench/**'
+      - '.github/workflows/seatclaim-bench.yml'
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all candidates and compare with stored evidence
+        working-directory: benchmarks/seatclaim-bench
+        run: |
+          python verify.py --output "$RUNNER_TEMP/calibration.json"
+          diff -u results/calibration.json "$RUNNER_TEMP/calibration.json"

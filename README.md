@@ -1,5 +1,8 @@
 # Seatclaim API
 
+[![API tests](https://github.com/yunuskula/seatclaim-api/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/yunuskula/seatclaim-api/actions/workflows/test.yml)
+[![Benchmark calibration](https://github.com/yunuskula/seatclaim-api/actions/workflows/seatclaim-bench.yml/badge.svg?branch=main)](https://github.com/yunuskula/seatclaim-api/actions/workflows/seatclaim-bench.yml)
+
 A small, single-machine workshop reservation API. Two clients can compete for the
 last seat: only one succeeds. A retry with the same idempotency key returns the
 original HTTP status and JSON bytes, including after restarting the application.
@@ -131,6 +134,6 @@ use a network filesystem or expose the development server publicly. SQLite
 serializes writers, and idempotency records have no expiry or cleanup policy.
 Keep the database file to retain reservations and replay results.
 
-Licensed under MIT.
+Licensed under the [MIT License](LICENSE).
 
 The [coding-agent benchmark](benchmarks/seatclaim-bench/README.md) includes repair tasks, calibration fixtures and replayable model experiments.

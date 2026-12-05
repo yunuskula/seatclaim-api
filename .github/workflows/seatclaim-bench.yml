@@ -13,14 +13,21 @@ permissions:
 jobs:
   calibrate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Verify all candidates and compare with stored evidence
+      - name: Check the isolation boundary and replay existing evidence
         working-directory: benchmarks/seatclaim-bench
+        env:
+          SEATCLAIM_DOCKER_TEST: '1'
         run: |
+          docker pull "$(python -c 'from candidate import IMAGE; print(IMAGE)')"
+          python -m unittest -v test_verifier
           python verify.py --output "$RUNNER_TEMP/calibration.json"
           diff -u results/calibration.json "$RUNNER_TEMP/calibration.json"
           python score_model.py --output "$RUNNER_TEMP/scores.json"

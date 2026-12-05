@@ -10,14 +10,23 @@ The grader rejected eight untouched starters and nine intentionally incorrect re
 
 ## Reproduce offline
 
-Run from this directory with Python 3.11+ and Git on PATH.
+Run from this directory with Python 3.11+, Git, and a Docker engine running Linux containers. Prepare the image once before running the offline replay.
 
 ```sh
+docker pull "$(python -c 'from candidate import IMAGE; print(IMAGE)')"
 python verify.py
 python score_model.py
 ```
 
-The first command checks the expected classification of each fixture. The second reconstructs the reviewed model edits, checks the recorded prompt digest and scores the resulting code. CI compares both outputs against the committed JSON. To grade a reviewed patch for a particular task, use `python verify.py --task replay-body --patch tasks/replay-body/reference.patch`. The scorer executes Python locally, so review new candidates or run them in your own isolation environment.
+`verify.py` checks the expected classification of each fixture. `score_model.py` reconstructs the recorded edits, verifies the prompt digest and replays them. CI compares both outputs against the committed JSON. Grade one patch with `python verify.py --task replay-body --patch tasks/replay-body/reference.patch`. A single patch returns 0 for acceptance, 1 for a contract failure and 2 for execution or protocol failure.
+
+## Grading boundary
+
+The parent process runs the smoke and contract assertions and owns the verdict. The worker returns operation values over a bounded JSON channel. Ordinary candidate output is discarded. The tests reject a success-looking transcript, an invalid response, an empty response or an incorrect result. The supported patch surface is a single regular file, `seatclaim/db.py`. [Verifier](verify.py) · [Transport](candidate.py) · [Negative controls](test_verifier.py)
+
+Each container runs without network access, as a non-root user with capabilities dropped. Its source mount and root filesystem are read-only. A small private tmpfs holds databases. CPU, memory, process count, response size and runtime are limited. The worker receives neither the parent checkout nor its environment. The Docker engine and image are trusted dependencies. Use a disposable host for adversarial evaluation. The public fixtures are finite, and the worker's replies, including SQLite diagnostics, are candidate observations checked by the parent. [Container configuration](candidate.py) · [Isolation check](test_verifier.py) · [CI replay](../../.github/workflows/seatclaim-bench.yml)
+
+For reviewed code on a machine without Docker, add `--trusted-local` to each replay command. This still separates the test process and strips inherited environment variables from the worker. The worker retains the current user's filesystem and network access in this mode.
 
 ## Live model protocol
 

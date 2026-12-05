@@ -10,14 +10,12 @@ class Contract(unittest.TestCase):
             path = Path(tmp) / 'test.db'
             import sqlite3
             db.init_workshop(path,'room',1)
-            with db.connect(path) as c:
-                c.execute("CREATE TRIGGER stop BEFORE INSERT ON request_results BEGIN SELECT RAISE(ABORT,'stop'); END")
+            db.fail_receipt(path, True)
             with self.assertRaises(sqlite3.DatabaseError):
                 db.reserve(path,'crash-key','room','guest')
             self.assertEqual(db.workshop(path,'room')['reserved'],0)
-            with db.connect(path) as c:
-                self.assertEqual(c.execute('SELECT COUNT(*) FROM request_results').fetchone()[0],0)
-                c.execute('DROP TRIGGER stop')
+            self.assertEqual(db.receipt_count(path), 0)
+            db.fail_receipt(path, False)
             first=db.reserve(path,'crash-key','room','guest')
             self.assertEqual(first[0],201)
             self.assertEqual(db.reserve(path,'crash-key','room','guest'),first)

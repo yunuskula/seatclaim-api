@@ -1,0 +1,20 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -56,7 +56,7 @@
+ 
+ def init_workshop(path, workshop_id, capacity):
+     if not re.fullmatch(CODE_PATTERN, workshop_id) or not 1 <= capacity <= 10000:
+-        raise ValueError("Invalid workshop code or capacity (expected 1â€“10000)")
++        raise ValueError("Invalid workshop code or capacity (expected 1–10000)")
+     initialize(path)
+     with connect(path) as connection:
+         connection.execute("BEGIN IMMEDIATE")
+@@ -114,7 +114,6 @@
+                 reservation_id = str(uuid4())
+                 connection.execute("INSERT INTO reservations VALUES (?, ?, ?)", (reservation_id, workshop_id, attendee_ref))
+                 status, body = 201, encode({"reservation_id": reservation_id, "workshop_id": workshop_id, "attendee_ref": attendee_ref})
+-        connection.commit()
+-        connection.execute("INSERT INTO request_results VALUES (?, ?, ?, ?, ?)", (key, workshop_id, attendee_ref, status, body))
++        connection.execute("INSERT INTO request_results(key,workshop_id,attendee_ref,status,body) SELECT ?, ?, ?, ?, ?", (key, workshop_id, attendee_ref, status, body))
+         connection.commit()
+         return status, body

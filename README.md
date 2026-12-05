@@ -132,3 +132,5 @@ serializes writers, and idempotency records have no expiry or cleanup policy.
 Keep the database file to retain reservations and replay results.
 
 Licensed under MIT.
+
+The [coding-agent benchmark](benchmarks/seatclaim-bench/README.md) includes repair tasks, calibration fixtures and replayable model experiments.

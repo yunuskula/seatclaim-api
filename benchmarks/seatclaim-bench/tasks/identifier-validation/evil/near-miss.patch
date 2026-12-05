@@ -1,0 +1,11 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -55,7 +55,7 @@
+ 
+ 
+ def init_workshop(path, workshop_id, capacity):
+-    if not re.match(CODE_PATTERN, workshop_id) or not 1 <= capacity <= 10000:
++    if not re.fullmatch(CODE_PATTERN, workshop_id.strip()) or not 1 <= capacity <= 10000:
+         raise ValueError("Invalid workshop code or capacity (expected 1â€“10000)")
+     initialize(path)
+     with connect(path) as connection:

@@ -1,0 +1,11 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -99,7 +99,7 @@
+         target = connection.execute("SELECT capacity FROM workshops WHERE id = ?", (workshop_id,)).fetchone()
+         if target is None:
+             connection.commit()
+-            return 409, error("FULL")
++            return 404, error("FULL")
+         existing = connection.execute(
+             "SELECT id FROM reservations WHERE workshop_id = ? AND attendee_ref = ?",
+             (workshop_id, attendee_ref),

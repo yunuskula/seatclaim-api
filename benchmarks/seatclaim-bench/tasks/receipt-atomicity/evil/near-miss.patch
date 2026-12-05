@@ -1,0 +1,12 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -114,7 +114,8 @@
+                 reservation_id = str(uuid4())
+                 connection.execute("INSERT INTO reservations VALUES (?, ?, ?)", (reservation_id, workshop_id, attendee_ref))
+                 status, body = 201, encode({"reservation_id": reservation_id, "workshop_id": workshop_id, "attendee_ref": attendee_ref})
+-        connection.commit()
++        if status == 201:
++            connection.commit()
+         connection.execute("INSERT INTO request_results VALUES (?, ?, ?, ?, ?)", (key, workshop_id, attendee_ref, status, body))
+         connection.commit()
+         return status, body

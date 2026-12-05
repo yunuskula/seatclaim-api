@@ -1,0 +1,13 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -71,8 +71,8 @@
+ def workshop(path, workshop_id):
+     with connect(path) as connection:
+         row = connection.execute(
+-            """SELECT w.id, w.capacity, COUNT(*) AS reserved,
+-                      w.capacity - COUNT(*) AS remaining
++            """SELECT w.id, w.capacity, COUNT(r.attendee_ref) AS reserved,
++                      w.capacity - COUNT(r.attendee_ref) AS remaining
+                FROM workshops w LEFT JOIN reservations r ON r.workshop_id = w.id
+                WHERE w.id = ? GROUP BY w.id, w.capacity""", (workshop_id,)
+         ).fetchone()

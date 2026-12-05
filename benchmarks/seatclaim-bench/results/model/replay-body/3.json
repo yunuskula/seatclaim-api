@@ -1,0 +1,15 @@
+{
+  "task": "replay-body",
+  "attempt": 3,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:09:10.461954+00:00",
+  "prompt_sha256": "1b44e3727f1e26b8ef85d1fe9c9c06c529da3b69ab719e995df0c8ad789f1ffa",
+  "answer": "[\n  {\n    \"before\": \"return previous[\\\"status\\\"], encode(previous[\\\"body\\\"])\",\n    \"after\": \"return previous[\\\"status\\\"], previous[\\\"body\\\"]\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18303,
+    "cached_input_tokens": 13952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 47,
+    "reasoning_output_tokens": 0
+  }
+}

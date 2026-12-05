@@ -1,0 +1,15 @@
+{
+  "task": "empty-workshop",
+  "attempt": 2,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:08:43.162413+00:00",
+  "prompt_sha256": "f19a7cca92ea6c952e4da70a0a22d6646da671089a691bc507a20150d83186a9",
+  "answer": "[\n  {\n    \"before\": \"COUNT(*) AS reserved,\\n                      w.capacity - COUNT(*) AS remaining\",\n    \"after\": \"COUNT(r.workshop_id) AS reserved,\\n                      w.capacity - COUNT(r.workshop_id) AS remaining\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18285,
+    "cached_input_tokens": 13952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 58,
+    "reasoning_output_tokens": 0
+  }
+}

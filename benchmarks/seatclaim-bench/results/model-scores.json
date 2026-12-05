@@ -1,0 +1,127 @@
+{
+  "model": "gpt-6.2-sol",
+  "accepted": 24,
+  "attempts": 24,
+  "results": [
+    {
+      "task": "attendee-scope",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "attendee-scope",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "attendee-scope",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "capacity-reinit",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "capacity-reinit",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "capacity-reinit",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "empty-workshop",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "empty-workshop",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "empty-workshop",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "identifier-validation",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "identifier-validation",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "identifier-validation",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "missing-workshop",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "missing-workshop",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "missing-workshop",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "receipt-atomicity",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "receipt-atomicity",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "receipt-atomicity",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "replay-body",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "replay-body",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "replay-body",
+      "attempt": 3,
+      "outcome": "accepted"
+    },
+    {
+      "task": "workshop-count-isolation",
+      "attempt": 1,
+      "outcome": "accepted"
+    },
+    {
+      "task": "workshop-count-isolation",
+      "attempt": 2,
+      "outcome": "accepted"
+    },
+    {
+      "task": "workshop-count-isolation",
+      "attempt": 3,
+      "outcome": "accepted"
+    }
+  ]
+}

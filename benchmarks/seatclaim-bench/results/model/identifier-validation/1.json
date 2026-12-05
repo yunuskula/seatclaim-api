@@ -1,0 +1,15 @@
+{
+  "task": "identifier-validation",
+  "attempt": 1,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:08:48.679726+00:00",
+  "prompt_sha256": "1fbd2a2ab9819a0b3eaf7c5b415f14c1977472ba2545b38f79459a3e8987b07a",
+  "answer": "[\n  {\n    \"before\": \"if not re.match(CODE_PATTERN, workshop_id) or not 1 <= capacity <= 10000:\",\n    \"after\": \"if not re.fullmatch(CODE_PATTERN, workshop_id) or not 1 <= capacity <= 10000:\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18298,
+    "cached_input_tokens": 13952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 65,
+    "reasoning_output_tokens": 0
+  }
+}

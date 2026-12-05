@@ -1,27 +1,30 @@
 # Seatclaim Bench
 
-A coding-agent evaluation pilot for a SQLite booking service. Its first task asks a candidate to debug a booking failure that crosses workshop boundaries. A single-workshop example continues to pass in the broken checkout. The held-out suite uses a separate occupancy model across several workshops, fills each to capacity, repeats requests and checks persisted counts.
+Eight SQLite repair tasks cover cross-workshop capacity, empty-workshop counts, attendee uniqueness, exact response replay, idempotent initialization, missing-workshop retries, receipt atomicity and identifier validation. Each candidate starts from its task's broken storage module. The grading run stages a fresh copy, applies the repair and executes the held-out contract checks.
 
-## Reproduce
+## Results
 
-From this directory with Python 3.11+ and Git on PATH:
+GPT-6.2 Sol passed the public smoke check and held-out test in all 24 recorded attempts, three independent sessions per task. The tasks are small, synthetic regressions in a single module. All tasks reached the scoring ceiling in this experiment, so these observations provide little discrimination among stronger models. [Per-attempt scores](results/model-scores.json) and [model answers and usage](results/model).
+
+The grader rejected eight untouched starters and nine intentionally incorrect repairs. It accepted eight reference repairs and eight alternate solutions. All 33 fixtures passed the public smoke check. [Calibration records](results/calibration.json)
+
+## Reproduce offline
+
+Run from this directory with Python 3.11+ and Git on PATH.
 
 ```sh
 python verify.py
+python score_model.py
 ```
 
-Each candidate starts in a fresh temporary copy. All supplied fixtures pass the public smoke test. The verifier then checks the held-out assertions. It exits successfully when every observed outcome matches its expected classification and raises a separate error for setup or test-runner failures. To inspect a single trusted patch, run `python verify.py --patch tasks/workshop-count-isolation/reference.patch`.
+The first command checks the expected classification of each fixture. The second reconstructs the reviewed model edits, checks the recorded prompt digest and scores the resulting code. CI compares both outputs against the committed JSON. To grade a reviewed patch for a particular task, use `python verify.py --task replay-body --patch tasks/replay-body/reference.patch`. The scorer executes Python locally, so review new candidates or run them in your own isolation environment.
 
-## Calibration
+## Live model protocol
 
-The [recorded calibration](results/calibration.json) contains one row per candidate. The untouched starter and both deliberately incorrect patches fail the held-out suite. The reference repair and the alternative valid patch pass. CI repeats the experiment and compares the resulting JSON with the committed file.
+The collection used Codex CLI 0.173.0-alpha.4.1 with model `gpt-6.2-sol` and low reasoning effort. Each call started an ephemeral session in a fresh directory, received the task description and complete broken module as text, and returned exact before/after edits in one turn. The runner requested no tool use and checked completed item types. No hidden test, reference repair or previous answer was included in the user prompt. The recorded prompt SHA-256 covers that user prompt. These results characterize a single-turn repair setting. Autonomous repository navigation, iterative debugging and other models remain unmeasured.
 
-## Candidate protocol and limits
+With a compatible signed-in Codex CLI, `python run_model.py fresh-results` collects another batch using account quota. A fresh output directory is needed for an independent batch. Each retained record includes the model name, start time, user-prompt digest, original answer and reported token usage.
 
-Give an agent only the [task description](tasks/workshop-count-isolation/task.md) and the contents of its `repo/` directory. Keep the reference, calibration fixtures and held-out assertions outside that workspace. The complete repository publishes these materials so a reviewer can audit the evaluation. For a blind run, use a fresh isolated candidate environment without repository or network access. The local scorer executes trusted Python and does not sandbox arbitrary code.
+## Provenance
 
-The calibration uses hand-authored fixtures. Independent agent trials are pending. No model success rate has been measured.
-
-## How it was built
-
-OpenAI Codex adapted the storage module from the MIT-licensed [Seatclaim API source](https://github.com/yunuskula/seatclaim-api/tree/7c2bab71846b8cd3bdffeaa53381a503f535c742), introduced a count-scoping regression and wrote the verifier, candidate fixtures and reproduction instructions. The original copyright notice is retained in [LICENSE](LICENSE).
+OpenAI Codex adapted the MIT-licensed [Seatclaim storage implementation](https://github.com/yunuskula/seatclaim-api/tree/7c2bab71846b8cd3bdffeaa53381a503f535c742), authored the regression fixtures and verification code, and collected the model observations. The [license](LICENSE) retains the original attribution.

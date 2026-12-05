@@ -1,0 +1,15 @@
+{
+  "task": "attendee-scope",
+  "attempt": 1,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:08:32.322541+00:00",
+  "prompt_sha256": "ad85d5576b82f8376aadf246d95bf6e28270f5281e1f39fe1e20ca20a918666e",
+  "answer": "[\n  {\n    \"before\": \"SELECT id FROM reservations WHERE workshop_id != ? OR attendee_ref = ?\",\n    \"after\": \"SELECT id FROM reservations WHERE workshop_id = ? AND attendee_ref = ?\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18298,
+    "cached_input_tokens": 13952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 50,
+    "reasoning_output_tokens": 0
+  }
+}

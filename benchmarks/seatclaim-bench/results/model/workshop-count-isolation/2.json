@@ -1,0 +1,15 @@
+{
+  "task": "workshop-count-isolation",
+  "attempt": 2,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:09:12.694880+00:00",
+  "prompt_sha256": "c4d1fd7076d854794dafa2262a12ddcc1568fb049c9fb46d72eead627d845fb5",
+  "answer": "[\n  {\n    \"before\": \"            count = connection.execute(\\\"SELECT COUNT(*) FROM reservations\\\").fetchone()[0]\",\n    \"after\": \"            count = connection.execute(\\n                \\\"SELECT COUNT(*) FROM reservations WHERE workshop_id = ?\\\", (workshop_id,)\\n            ).fetchone()[0]\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18361,
+    "cached_input_tokens": 13952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 72,
+    "reasoning_output_tokens": 0
+  }
+}

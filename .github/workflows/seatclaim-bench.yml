@@ -23,3 +23,5 @@ jobs:
         run: |
           python verify.py --output "$RUNNER_TEMP/calibration.json"
           diff -u results/calibration.json "$RUNNER_TEMP/calibration.json"
+          python score_model.py --output "$RUNNER_TEMP/scores.json"
+          diff -u results/model-scores.json "$RUNNER_TEMP/scores.json"

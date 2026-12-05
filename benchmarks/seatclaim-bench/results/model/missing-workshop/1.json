@@ -1,0 +1,15 @@
+{
+  "task": "missing-workshop",
+  "attempt": 1,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:08:54.459739+00:00",
+  "prompt_sha256": "79b272942d6a1cc14faab8e41c5223065f066fae64249b744581c9d8f06ff37a",
+  "answer": "[\n  {\n    \"before\": \"return 409, error(\\\"FULL\\\")\",\n    \"after\": \"return 404, error(\\\"WORKSHOP_NOT_FOUND\\\")\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18299,
+    "cached_input_tokens": 16512,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 41,
+    "reasoning_output_tokens": 0
+  }
+}

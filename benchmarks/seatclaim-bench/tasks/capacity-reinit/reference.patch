@@ -1,0 +1,11 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -61,7 +61,7 @@
+     with connect(path) as connection:
+         connection.execute("BEGIN IMMEDIATE")
+         row = connection.execute("SELECT capacity FROM workshops WHERE id = ?", (workshop_id,)).fetchone()
+-        if row and row["capacity"] == capacity:
++        if row and row["capacity"] != capacity:
+             raise ValueError("Workshop already exists with a different capacity")
+         if row is None:
+             connection.execute("INSERT INTO workshops VALUES (?, ?)", (workshop_id, capacity))

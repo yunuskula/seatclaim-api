@@ -1,25 +1,198 @@
 [
   {
+    "task": "attendee-scope",
     "candidate": "untouched starter",
     "expected": "rejected",
     "observed": "rejected"
   },
   {
+    "task": "attendee-scope",
     "candidate": "reference.patch",
     "expected": "accepted",
     "observed": "accepted"
   },
   {
+    "task": "attendee-scope",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "attendee-scope",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "capacity-reinit",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "capacity-reinit",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "capacity-reinit",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "capacity-reinit",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "empty-workshop",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "empty-workshop",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "empty-workshop",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "empty-workshop",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "identifier-validation",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "identifier-validation",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "identifier-validation",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "identifier-validation",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "missing-workshop",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "missing-workshop",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "missing-workshop",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "missing-workshop",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "receipt-atomicity",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "receipt-atomicity",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "receipt-atomicity",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "receipt-atomicity",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "replay-body",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "replay-body",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "replay-body",
+    "candidate": "valid/alternative.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "replay-body",
+    "candidate": "evil/near-miss.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "workshop-count-isolation",
+    "candidate": "untouched starter",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
+    "task": "workshop-count-isolation",
+    "candidate": "reference.patch",
+    "expected": "accepted",
+    "observed": "accepted"
+  },
+  {
+    "task": "workshop-count-isolation",
     "candidate": "valid/count-ids.patch",
     "expected": "accepted",
     "observed": "accepted"
   },
   {
+    "task": "workshop-count-isolation",
     "candidate": "evil/count-attendees-globally.patch",
     "expected": "rejected",
     "observed": "rejected"
   },
   {
+    "task": "workshop-count-isolation",
     "candidate": "evil/one-free-seat.patch",
     "expected": "rejected",
     "observed": "rejected"

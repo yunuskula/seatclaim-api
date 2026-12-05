@@ -11,16 +11,16 @@ ROOT = Path(__file__).resolve().parent
 TASK = ROOT / "tasks" / "workshop-count-isolation"
 
 
-def assess(patch, *, check_public_smoke=False):
+def assess(patch, *, task=TASK, check_public_smoke=False):
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory) / "repo"
-        shutil.copytree(TASK / "repo", stage, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(task / "repo", stage, ignore=shutil.ignore_patterns("__pycache__"))
         if patch:
             # Run outside the checkout. Patches are trusted, project-supplied fixtures.
             subprocess.run(["git", "apply", "--whitespace=nowarn", str(patch.resolve())], cwd=stage, check=True)
         if check_public_smoke:
             subprocess.run([sys.executable, "smoke.py"], cwd=stage, timeout=15, check=True)
-        shutil.copyfile(TASK / "hidden_tests/check.py", stage / "check.py")
+        shutil.copyfile(task / "hidden_tests/check.py", stage / "check.py")
         result = subprocess.run(
             [sys.executable, "check.py"], cwd=stage, capture_output=True, text=True, timeout=25
         )
@@ -35,23 +35,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--patch", type=Path, help="score one trusted storage patch")
     parser.add_argument("--output", type=Path, help="save fixture calibration results")
+    parser.add_argument("--task", choices=sorted(p.name for p in TASK.parent.iterdir()), default=TASK.name)
     args = parser.parse_args()
     if args.patch:
-        outcome = assess(args.patch)
+        outcome = assess(args.patch, task=TASK.parent / args.task)
         print(json.dumps({"outcome": outcome}))
         return int(outcome != "accepted")
-    fixtures = [
-        (None, "rejected"),
-        (TASK / "reference.patch", "accepted"),
-        (TASK / "valid/count-ids.patch", "accepted"),
-        (TASK / "evil/count-attendees-globally.patch", "rejected"),
-        (TASK / "evil/one-free-seat.patch", "rejected"),
-    ]
     outcomes = []
-    for patch, expected in fixtures:
-        actual = assess(patch, check_public_smoke=True)
-        label = patch.relative_to(TASK).as_posix() if patch else "untouched starter"
-        outcomes.append({"candidate": label, "expected": expected, "observed": actual})
+    for task in sorted(TASK.parent.iterdir()):
+        fixtures = [(None, "rejected"), (task / "reference.patch", "accepted")]
+        for category, expected in (("valid", "accepted"), ("evil", "rejected")):
+            patches = sorted((task / category).glob("*.patch"))
+            if not patches:
+                raise RuntimeError(f"Missing {category} control for {task.name}")
+            fixtures.extend((patch, expected) for patch in patches)
+        for patch, expected in fixtures:
+            actual = assess(patch, task=task, check_public_smoke=True)
+            label = patch.relative_to(task).as_posix() if patch else "untouched starter"
+            outcomes.append({"task": task.name, "candidate": label, "expected": expected, "observed": actual})
     output = json.dumps(outcomes, indent=2) + "\n"
     print(output, end="")
     if args.output:

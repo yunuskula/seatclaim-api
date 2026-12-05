@@ -1,0 +1,15 @@
+{
+  "task": "capacity-reinit",
+  "attempt": 3,
+  "model": "gpt-6.2-sol",
+  "utc": "2026-12-05T12:08:37.809835+00:00",
+  "prompt_sha256": "99938b0efa958e70cc944e0c616b42cd823ad59d0e8cc06b103d067c5b6e1ee1",
+  "answer": "[\n  {\n    \"before\": \"if row and row[\\\"capacity\\\"] == capacity:\",\n    \"after\": \"if row and row[\\\"capacity\\\"] != capacity:\"\n  }\n]",
+  "usage": {
+    "input_tokens": 18295,
+    "cached_input_tokens": 13952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 42,
+    "reasoning_output_tokens": 0
+  }
+}

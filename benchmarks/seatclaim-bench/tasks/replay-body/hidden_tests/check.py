@@ -14,6 +14,9 @@ class Contract(unittest.TestCase):
                 self.assertEqual(first[0],expected)
                 self.assertEqual(db.reserve(path,key,'a',guest),first)
                 self.assertEqual(db.reserve(path,key,'b',guest),(409,db.error('KEY_REUSED')))
+                conflict = db.reserve(path, key, 'a', guest + '-other')
+                self.assertEqual(conflict, (409, db.error('KEY_REUSED')))
+                self.assertEqual(db.reserve(path, key, 'a', guest), first)
 
 
 if __name__ == '__main__':

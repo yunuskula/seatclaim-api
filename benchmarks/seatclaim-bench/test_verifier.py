@@ -2,6 +2,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -38,6 +39,16 @@ class VerificationTests(unittest.TestCase):
     def test_real_reference_and_known_wrong_candidate(self):
         self.assertEqual(assess(TASK / "reference.patch", trusted_local=True), "accepted")
         self.assertEqual(assess(TASK / "evil/one-free-seat.patch", trusted_local=True), "rejected")
+
+    def test_standalone_grading_requires_public_and_hidden_behavior(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            task = Path(tmp) / "task"
+            shutil.copytree(TASK, task)
+            # This extra public assertion fails for the otherwise valid reference repair.
+            with (task / "repo/smoke.py").open("a", encoding="utf-8") as smoke:
+                smoke.write("\n    assert db.workshop(path, 'sample')['remaining'] == 1\n")
+            outcome = assess(task / "reference.patch", task=task, trusted_local=True)
+            self.assertEqual(outcome, "public-smoke-failed")
 
     def test_patch_may_only_modify_storage(self):
         with tempfile.TemporaryDirectory() as tmp:

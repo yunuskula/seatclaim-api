@@ -1,0 +1,14 @@
+--- a/seatclaim/db.py
++++ b/seatclaim/db.py
+@@ -93,9 +93,9 @@
+         previous = connection.execute("SELECT * FROM request_results WHERE key = ?", (key,)).fetchone()
+         if previous:
+             connection.commit()
+-            if (previous["workshop_id"], previous["attendee_ref"]) != (workshop_id, attendee_ref):
++            if previous["workshop_id"] != workshop_id:
+                 return 409, error("KEY_REUSED")
+-            return previous["status"], encode(previous["body"])
++            return previous["status"], previous["body"]
+         target = connection.execute("SELECT capacity FROM workshops WHERE id = ?", (workshop_id,)).fetchone()
+         if target is None:
+             connection.commit()

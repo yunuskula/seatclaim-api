@@ -35,7 +35,9 @@ def apply_patch(patch, stage):
         raise ValueError("Candidate must leave a regular storage module under 256 KiB")
 
 
-def assess(patch, *, task=TASK, check_public_smoke=False, trusted_local=False):
+def assess(patch, *, task=TASK, trusted_local=False):
+    if not __debug__:
+        raise ValueError("Grading requires Python assertions to be enabled")
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory) / "repo"
         shutil.copytree(task / "repo" / "seatclaim", stage / "seatclaim",
@@ -45,8 +47,10 @@ def assess(patch, *, task=TASK, check_public_smoke=False, trusted_local=False):
         shutil.copyfile(ROOT / "candidate_worker.py", stage / "candidate_worker.py")
         with start(stage, trusted_local=trusted_local) as client:
             with mock_patch.dict(sys.modules, {"seatclaim": SimpleNamespace(db=client)}):
-                if check_public_smoke:
+                try:
                     runpy.run_path(str(task / "repo/smoke.py"))
+                except AssertionError:
+                    return "public-smoke-failed"
                 contract = runpy.run_path(str(task / "hidden_tests/check.py"))
             classes = [obj for obj in contract.values()
                        if isinstance(obj, type) and issubclass(obj, unittest.TestCase)]
@@ -83,7 +87,7 @@ def main():
                 raise RuntimeError(f"Missing {category} control for {task.name}")
             fixtures.extend((patch, expected) for patch in patches)
         for patch, expected in fixtures:
-            actual = assess(patch, task=task, check_public_smoke=True, trusted_local=args.trusted_local)
+            actual = assess(patch, task=task, trusted_local=args.trusted_local)
             label = patch.relative_to(task).as_posix() if patch else "untouched starter"
             outcomes.append({"task": task.name, "candidate": label, "expected": expected, "observed": actual})
     output = json.dumps(outcomes, indent=2) + "\n"

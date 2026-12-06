@@ -36,7 +36,7 @@ def score(task, attempt, *, trusted_local):
     with tempfile.TemporaryDirectory() as tmp:
         patch = Path(tmp) / 'candidate.patch'
         patch.write_text(''.join(diff), encoding='utf8')
-        return assess(patch, task=task, check_public_smoke=True, trusted_local=trusted_local)
+        return assess(patch, task=task, trusted_local=trusted_local)
 
 
 def main():

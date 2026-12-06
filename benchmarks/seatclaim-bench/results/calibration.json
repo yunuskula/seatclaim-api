@@ -168,6 +168,12 @@
     "observed": "rejected"
   },
   {
+    "task": "replay-body",
+    "candidate": "evil/workshop-only.patch",
+    "expected": "rejected",
+    "observed": "rejected"
+  },
+  {
     "task": "workshop-count-isolation",
     "candidate": "untouched starter",
     "expected": "rejected",
